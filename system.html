@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102e31">
+    <meta name="description" content="Explore the map workflow, see how the proposed evacuation system fits together and launch the population prototype.">
+    <title>The system — Floodsafe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <script defer src="main.js"></script>
+</head>
+<body data-page="system">
+    <a class="skip" href="#main">Skip to content</a>
+    <header data-site-header></header>
+    <main id="main" tabindex="-1">
+        <div class="section page-intro">
+            <p class="eyebrow">THE SYSTEM</p>
+            <h1>How the <em>pieces</em> could fit together.</h1>
+            <p>From population estimates to routes and shelters. These parts are proposed, not operational.</p>
+        </div>
+        <section id="workflow" class="section workflow">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE CURRENT WORKFLOW</p>
+                    <h2>From a place to a<br>population estimate.</h2>
+                </div>
+                <p>Six steps turn a selected geographic area into structured, exportable spatial data.</p>
+            </div>
+            <ol class="steps">
+                <li><span>01</span>
+                    <h3>Find a place</h3>
+                    <p>Search for a location and navigate to the relevant area on an interactive map.</p>
+                </li>
+                <li><span>02</span>
+                    <h3>Draw a boundary</h3>
+                    <p>Select a polygon or rectangle around the campus, neighborhood, or area of interest.</p>
+                </li>
+                <li><span>03</span>
+                    <h3>Divide into hexagons</h3>
+                    <p>Use H3 spatial indexing to organize the selected area into smaller analysis cells.</p>
+                </li>
+                <li><span>04</span>
+                    <h3>Estimate population</h3>
+                    <p>Use population-density data. WorldPop retrieval is intended; an assumed demo density provides an
+                        offline fallback.</p>
+                </li>
+                <li><span>05</span>
+                    <h3>Explore the map</h3>
+                    <p>Visualize estimated distribution. Population markers are illustrative, not individual people’s
+                        locations.</p>
+                </li>
+                <li><span>06</span>
+                    <h3>Export the results</h3>
+                    <p>Review the results table and download a CSV for further analysis and comparison.</p>
+                </li>
+            </ol>
+            <div class="hex-explainer"><span class="hex-symbol">⬡</span>
+                <div>
+                    <h3>Why hexagons?</h3>
+                    <p>A single total hides local differences. H3 cells give each small area its own identity. In
+                        Pathanamthitta, the same grid carries both the flood-risk score and the population estimate, so we
+                        can compare them tile by tile.</p>
+                </div><span class="mono">H3 / SPATIAL INDEX</span>
+            </div>
+        </section>
+        <section id="architecture" class="section architecture">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">THE SYSTEM VISION</p>
+                    <h2>Better context.<br>More informed decisions.</h2>
+                </div>
+                <p>The architecture extends beyond our population prototype and first flood-risk model. These capabilities are proposed and
+                    require implementation and validation.</p>
+            </div>
+            <div class="architecture-flow">
+                <article><span class="arch-num">INPUTS</span>
+                    <h3>Understand the terrain</h3>
+                    <p>Population grids, roads, shelters, elevation, historical inundation, rainfall, and water-level
+                        observations.</p>
+                    <ul>
+                        <li>Geographic and population data</li>
+                        <li>Weather and terrain context</li>
+                    </ul>
+                </article>
+                <article><span class="arch-num">ANALYSIS</span>
+                    <h3>Evaluate the options</h3>
+                    <p>Combine flood-exposure modeling with route accessibility and shelter-capacity allocation.</p>
+                    <ul>
+                        <li>Risk-aware route evaluation</li>
+                        <li>Capacity-aware allocation</li>
+                    </ul>
+                </article>
+                <article><span class="arch-num">COORDINATION</span>
+                    <h3>Support human action</h3>
+                    <p>Present suggested routes and rescue priorities to decision-makers, with human authorization for
+                        public alerts.</p>
+                    <ul>
+                        <li>Command-center decision support</li>
+                        <li>Human-approved communication</li>
+                    </ul>
+                </article>
+            </div>
+            <details>
+                <summary>Explore the proposed architecture <span>+</span></summary>
+                <div class="architecture-detail">
+                    <div>
+                        <h3>Forecast and spatial context</h3>
+                        <p>Our first model is a random forest that scores flood-zone risk for each tile. Other models may
+                            be tested later. PostgreSQL with PostGIS would hold roads, shelter locations, and spatial
+                            data.</p>
+                    </div>
+                    <div>
+                        <h3>Routing and allocation</h3>
+                        <p>The proposed engine would penalize risky routes, exclude inaccessible roads, allocate shelter
+                            capacity, and place stranded locations into a rescue queue. Routing rules and thresholds
+                            would need local validation.</p>
+                    </div>
+                    <div>
+                        <h3>Communication and oversight</h3>
+                        <p>The written architecture proposes geofenced CAP messages for cell broadcast, explicitly
+                            authorized by a human official. Shelter updates and field reports would inform the planning
+                            view.</p>
+                    </div>
+                    <p class="detail-note">Design note: the supplied diagram shows an earlier SMS delivery concept. This
+                        overview follows the written architecture’s later cell-broadcast proposal. Neither communication
+                        system is represented as operational.</p>
+                </div>
+            </details>
+        </section>
+        <section id="prototype" class="prototype-section section">
+            <div>
+                <p class="eyebrow">EXPLORE THE FOUNDATION</p>
+                <h2>The population<br>prototype.</h2>
+                <p>Select a boundary. Examine spatial estimates. Export the result. The prototype focuses on making
+                    population data easier to explore.</p>
+                <div class="tags">
+                    <span>Python</span><span>Streamlit</span><span>Folium</span><span>H3</span><span>Shapely</span><span>Pandas</span><span>GeoPy
+                        / OSM</span></div>
+            </div>
+            <div class="prototype-placeholder"><span class="window-dots" aria-hidden="true">● ● ●</span>
+                <div class="terminal-symbol" aria-hidden="true">⌘</div>
+                <div class="prototype-status-wrapper">
+                    <span class="pill pill-live"><span class="live-dot"></span> PROTOTYPE LIVE</span>
+                </div>
+                <h3>Interactive Map Simulation</h3>
+                <p>Explore the live evacuation studio with dynamic boundary selection, H3 population estimates, flood overlays, and shelter routing.</p>
+                <div class="prototype-actions">
+                    <a class="prototype-btn" href="https://map-simulation-three.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Launch Prototype <span>↗</span>
+                    </a>
+                </div>
+                <p class="prototype-link-row">
+                    <a href="https://map-simulation-three.vercel.app/" target="_blank" rel="noopener noreferrer">map-simulation-three.vercel.app</a>
+                </p>
+            </div>
+        </section>
+    </main>
+    <footer data-site-footer></footer>
+</body>
+</html>

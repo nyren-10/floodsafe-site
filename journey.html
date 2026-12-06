@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102e31">
+    <meta name="description" content="Follow the move from a campus project to Pathanamthitta, read the latest updates and see what the students plan to test next.">
+    <title>Our journey — Floodsafe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <script defer src="main.js"></script>
+</head>
+<body data-page="journey">
+    <a class="skip" href="#main">Skip to content</a>
+    <header data-site-header></header>
+    <main id="main" tabindex="-1">
+        <div class="section page-intro">
+            <p class="eyebrow">OUR JOURNEY</p>
+            <h1>Step by step, <em>so far.</em></h1>
+            <p>What we have done, what is next, and updates as we go.</p>
+        </div>
+        <section id="vision" class="section geography">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WHERE WE’RE HEADING</p>
+                    <h2>Where we started.<br><em>Where we are</em> now.</h2>
+                </div>
+                <p>We began by testing our tools on a small campus. We then moved to a real flood-prone district, where the data is stronger.</p>
+            </div>
+            <ol class="locations district-journey">
+                <li class="location">
+                    <div class="location-top"><span class="pill">WHERE WE STARTED</span><span>01</span></div>
+                    <h3>Udaipur, Rajasthan.</h3>
+                    <p>A campus area was our test ground for drawing boundaries, hexagon tiles, population estimates and map views.</p>
+                    <div class="location-foot">Focus <strong>Validate the tools</strong></div>
+                </li>
+                <li class="location future" aria-current="step">
+                    <div class="location-top"><span class="pill">WHERE WE ARE NOW</span><span>02</span></div>
+                    <h3>Pathanamthitta, Kerala.</h3>
+                    <span class="pill journey-badge">You are here</span>
+                    <p>We chose this district because its river gauge and dam data are the best verified. Floods in 2018, 2019, 2021 and 2026 give us past events to learn from.</p>
+                    <p>A river gauge measures the water level.</p>
+                    <div class="location-foot">Focus <strong>Train and test a flood-risk model</strong></div>
+                </li>
+                <li class="location journey-next">
+                    <div class="location-top"><span class="pill">WHAT COMES NEXT</span><span>03</span></div>
+                    <h3>From risk to action.</h3>
+                    <p>Add rainfall, river levels, roads and shelters, then replay past floods to check whether warnings would have come early enough.</p>
+                    <div class="location-foot">Focus <strong>Connect risk to routes and shelters</strong></div>
+                </li>
+            </ol>
+            <p class="journey-note">Alappuzha was our first idea, but we switched to Pathanamthitta because its data was easier to verify.</p>
+        </section>
+        <section class="section" id="project-log" aria-labelledby="log-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PROJECT LOG</p>
+                    <h2 id="log-heading">Our journey, <em>step by step.</em></h2>
+                </div>
+                <p>This page grows as we do. Here is what we have done so far, and we will add each new chapter below.</p>
+            </div>
+            <div class="log-columns">
+                <div>
+                    <h3>Journey timeline</h3>
+                    <p class="eyebrow" id="log-done">DONE</p>
+                    <ol class="log-timeline" aria-labelledby="log-done">
+                        <li>
+                            <h4>Picking the place</h4>
+                            <p>We compared Alappuzha and Ernakulam, then chose Pathanamthitta because its river gauge and dam data are the best verified.</p>
+                            <p class="log-gloss">A river gauge measures the water level.</p>
+                        </li>
+                        <li>
+                            <h4>Building the map grid</h4>
+                            <p>We split the district into 3,534 hexagon tiles, each about 0.7 km², covering about 99% of the district.</p>
+                        </li>
+                        <li>
+                            <h4>Collecting the data</h4>
+                            <p>We made a 36-item checklist of datasets: flood maps, elevation, land cover and population. Everything the first model needs is in hand.</p>
+                            <p class="log-gloss">A dataset is a collection of facts. Elevation means height above sea level. Land cover describes what covers the ground.</p>
+                        </li>
+                        <li>
+                            <h4>Checking with satellite radar</h4>
+                            <p>We built flood maps from 8 radar snapshots (Sentinel-1). Radar caught 101 tiles, and 97 of them were already inside the KSDMA flood zone.</p>
+                            <p class="log-gloss">Sentinel-1 uses radio waves to see the ground through clouds. KSDMA is the Kerala State Disaster Management Authority.</p>
+                        </li>
+                        <li>
+                            <h4>Training the first model</h4>
+                            <p>We compared three models and chose a random forest. We tested it on areas it had never seen, and on one locked area tested only once.</p>
+                            <p class="log-gloss">A random forest combines many sets of yes-or-no questions to give each tile a score.</p>
+                        </li>
+                        <li>
+                            <h4>Drawing the risk map</h4>
+                            <p>We turned the scores into an interactive map and a three-panel picture.</p>
+                        </li>
+                    </ol>
+                    <p class="eyebrow" id="log-next">COMING NEXT</p>
+                    <ol class="log-timeline log-next" start="7" aria-labelledby="log-next">
+                        <li>
+                            <h4>Rain, river and dam data</h4>
+                            <p>Check which measurements we can use to track changing conditions.</p>
+                        </li>
+                        <li>
+                            <h4>Replaying past floods</h4>
+                            <p>Use records from earlier floods to see how early a warning might have reached people.</p>
+                        </li>
+                        <li>
+                            <h4>Roads, shelters and routes</h4>
+                            <p>Look for ways to reach shelters while avoiding flooded roads.</p>
+                        </li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 id="log-updates">Updates</h3>
+                    <ul class="log-updates" aria-labelledby="log-updates">
+                        <!-- ADD NEW UPDATES HERE, NEWEST FIRST -->
+                        <li class="location">
+                            <h4>First model trained, tested and mapped</h4>
+                            <p>Our first model is trained and tested on Pathanamthitta. It matches the KSDMA flood zone map well, but it does not yet predict real floods. Next up: rain, river and dam data.</p>
+                            <a class="button" href="model.html">See the model section ↑</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <p class="journey-note">Numbers here reflect our own runs. We update this page as the project changes.</p>
+        </section>
+        <section id="roadmap" class="section roadmap">
+            <div>
+                <p class="eyebrow">WHAT COMES NEXT</p>
+                <h2>A first model,<br>with a clear next chapter.</h2>
+            </div>
+            <div class="roadmap-list">
+                <article><span>01</span>
+                    <div>
+                        <h3>Add rain, river and dam data</h3>
+                        <p>Bring in rainfall, river gauge levels and dam releases, so the system can react to what is
+                            happening now. We still need to confirm which gauges share data.</p>
+                    </div>
+                </article>
+                <article><span>02</span>
+                    <div>
+                        <h3>Test on a fresh flood</h3>
+                        <p>Check the model against the 2026 flood and replay past floods. We want to see whether warnings
+                            would have come early enough, and how many false alarms they would raise.</p>
+                    </div>
+                </article>
+                <article><span>03</span>
+                    <div>
+                        <h3>Connect roads and shelters</h3>
+                        <p>Add roads and shelter locations from OpenStreetMap, then work out routes that avoid flooded
+                            roads without overfilling any shelter.</p>
+                    </div>
+                </article>
+                <article><span>04</span>
+                    <div>
+                        <h3>Preview alerts and listen to people on the ground</h3>
+                        <p>Show an example alert marked 'Exercise' that is sent to no one, and ask people who work in
+                            disaster response what they think.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+    <footer data-site-footer></footer>
+</body>
+</html>

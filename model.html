@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102e31">
+    <meta name="description" content="See how students trained and tested a model for Pathanamthitta, explore its risk map and learn what its scores mean.">
+    <title>The first flood-risk model — Floodsafe</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <script defer src="main.js"></script>
+</head>
+<body data-page="model">
+    <a class="skip" href="#main">Skip to content</a>
+    <header data-site-header></header>
+    <main id="main" tabindex="-1">
+        <div class="section page-intro">
+            <p class="eyebrow">THE MODEL</p>
+            <h1>How we trained our <em>first model.</em></h1>
+            <p>What we asked it, how we tested it fairly, and what it can and cannot do.</p>
+        </div>
+        <section id="first-model" class="section workflow" aria-labelledby="model-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">FIRST MODEL</p>
+                    <h2 id="model-title">Teaching a model to spot<br><em>flood-prone</em> land.</h2>
+                </div>
+                <p>We trained our first model for Pathanamthitta, Kerala. It reads facts about the land and guesses which map tiles sit inside a known flood zone. This is a first step, not a live flood warning.</p>
+            </div>
+            <div class="location model-question">
+                <span class="hex-symbol" aria-hidden="true">⬡</span>
+                <div>
+                    <h3>The question it answers</h3>
+                    <strong>Is this map tile inside the 10-year flood zone? Yes or no.</strong>
+                    <p>The district is divided into 3,534 hexagon tiles, each about 0.7 km². 552 of them (15.6%) are in the flood zone.</p>
+                    <p>A 10-year flood is a flood of a size that has about a 1 in 10 chance of happening in any given year.</p>
+                </div>
+            </div>
+            <div class="model-block">
+                <h3>How we trained it</h3>
+                <ol class="model-training">
+                    <li class="location">
+                        <div class="model-card-top"><span>01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg></div>
+                        <h4>The answer key</h4>
+                        <p>KSDMA flood maps tell us which tiles are in the 10-year flood zone. We use them as the right answers. KSDMA is the Kerala State Disaster Management Authority.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l7-13 5 9 3-5 5 9z"/></svg></div>
+                        <h4>The clues</h4>
+                        <p>For every tile we gave the model 12 facts: height above sea level, slope, height above the nearest river, how much land drains into it, and 8 land-cover types. Slope means steepness. Land cover describes what covers the ground.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 12h18 M11 3v9 M15 12v9"/></svg></div>
+                        <h4>The fair test</h4>
+                        <p>We split the district into 5 areas. The model is always tested on an area it has never seen.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v3"/></svg></div>
+                        <h4>The locked area</h4>
+                        <p>One area was sealed away until the very end and tested only once. This stops us from fooling ourselves.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M6 17v-4 M12 17V9 M18 17V4"/></svg></div>
+                        <h4>The result</h4>
+                        <p>The model ranks each tile from low to high flood risk. A higher score means the tile looks more like land in the mapped zone.</p>
+                    </li>
+                </ol>
+            </div>
+            <div class="model-block">
+                <h3>The fair test, shown simply</h3>
+                <figure class="location model-folds">
+                    <svg viewBox="0 0 270 184" role="img" aria-labelledby="fold-title fold-desc">
+                        <title id="fold-title">Five areas used to test the model</title>
+                        <desc id="fold-desc">Illustration of four numbered test areas and a locked fifth area. The outlined numbered area is hidden from the model.</desc>
+                        <defs>
+                            <pattern id="model-grid" width="18" height="31.18" patternUnits="userSpaceOnUse">
+                                <path d="M9 0l9 5.2v10.39l-9 5.2-9-5.2V5.2z M0 15.59l-9 5.2v10.39l9 5.2 9-5.2V20.79z M18 15.59l-9 5.2" fill="none" stroke="#163b35" stroke-opacity=".24"/>
+                            </pattern>
+                            <path id="model-hex" d="M0-46l40 23v46L0 46l-40-23v-46z"/>
+                        </defs>
+                        <g transform="translate(55 55)" data-model-area="1" class="model-hidden-area">
+                            <use href="#model-hex" fill="#bddbdd"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">1</text>
+                        </g>
+                        <g transform="translate(135 55)" data-model-area="2">
+                            <use href="#model-hex" fill="#b5d397"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">2</text>
+                        </g>
+                        <g transform="translate(95 124)" data-model-area="3">
+                            <use href="#model-hex" fill="#c8cec0"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">3</text>
+                        </g>
+                        <g transform="translate(175 124)" data-model-area="4">
+                            <use href="#model-hex" fill="#a8b574"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">4</text>
+                        </g>
+                        <g transform="translate(215 55)" data-model-area="5">
+                            <use href="#model-hex" fill="#e1e9dc"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">Locked</text>
+                        </g>
+                    </svg>
+                    <div>
+                        <div class="model-controls" role="group" aria-label="Choose a test">
+                            <button type="button" class="button" data-model-test="1" aria-pressed="true">Test 1</button>
+                            <button type="button" class="button" data-model-test="2" aria-pressed="false">Test 2</button>
+                            <button type="button" class="button" data-model-test="3" aria-pressed="false">Test 3</button>
+                            <button type="button" class="button" data-model-test="4" aria-pressed="false">Test 4</button>
+                        </div>
+                        <p class="model-state" aria-live="polite">Area 1 is hidden from the model.</p>
+                        <p>Locked area: tested only once.</p>
+                    </div>
+                    <figcaption>Neighbouring tiles look alike. If we split randomly, the model would cheat by memorising neighbours. Splitting by area prevents that.</figcaption>
+                </figure>
+            </div>
+            <div class="model-block">
+                <h3>How it did</h3>
+                <div class="architecture-flow">
+                    <article>
+                        <h4>Locked-area test</h4>
+                        <strong class="model-number">89 of 105</strong>
+                        <p>Flood-zone tiles found. The model also wrongly flagged 51 of 600 other tiles.</p>
+                        <details><summary>What does this mean?<span aria-hidden="true">+</span></summary>
+                            <p>The model missed 16 flood-zone tiles in the area kept for the final test.</p>
+                        </details>
+                    </article>
+                    <article>
+                        <h4>Ranking score (AUC)</h4>
+                        <strong class="model-number">0.964</strong>
+                        <p>AUC measures how often the model puts a flood-zone tile ahead of another tile.</p>
+                        <details><summary>What does this mean?<span aria-hidden="true">+</span></summary>
+                            <p>Pick one flood-zone tile and one other tile at random. The model gives the flood-zone tile the higher score 96.4% of the time. This is not the same as accuracy.</p>
+                        </details>
+                    </article>
+                    <article>
+                        <h4>Whole district, honest scores</h4>
+                        <strong class="model-number">480 of 552</strong>
+                        <p>Flood-zone tiles found (87%). The model flagged 191 extra tiles.</p>
+                        <details><summary>What does this mean?<span aria-hidden="true">+</span></summary>
+                            <p>Each tile got a score from a model that had never seen its area. Across the district, 72 flood-zone tiles were missed.</p>
+                        </details>
+                    </article>
+                </div>
+                <p class="model-note">We never say ‘97% accurate’ or ‘predicts real floods’. These numbers only show how well the model matches the KSDMA flood zone map.</p>
+            </div>
+            <div class="model-block locations">
+                <div class="location">
+                    <h3>Which clues mattered most</h3>
+                    <p>A longer bar means the model relied more on that clue.</p>
+                    <ul class="model-bars">
+                        <li>Upstream area (how much land drains into the tile) <b>0.267</b><span aria-hidden="true" style="--bar: 100.0%"></span></li>
+                        <li>Height above sea level <b>0.226</b><span aria-hidden="true" style="--bar: 84.6%"></span></li>
+                        <li>Height above the nearest river <b>0.158</b><span aria-hidden="true" style="--bar: 59.2%"></span></li>
+                        <li>Slope <b>0.107</b><span aria-hidden="true" style="--bar: 40.1%"></span></li>
+                        <li>Land cover (all 8 types together) <b>Small</b></li>
+                    </ul>
+                    <p>Almost the whole district counts as tree cover, so land cover tells the model very little.</p>
+                </div>
+                <div class="location future">
+                    <h3>Honest vs optimistic scores</h3>
+                    <p><strong>Honest score:</strong> made by a model that never saw that tile's area. We use this for any claim about accuracy.</p>
+                    <p><strong>Optimistic score:</strong> made by a model that already saw the tile. It looks better (about 0.994) but proves nothing. We use it only to draw the map.</p>
+                </div>
+            </div>
+            <div class="model-block">
+                <h3>See the risk map</h3>
+                <iframe title="Interactive model risk scores for Pathanamthitta" loading="lazy" src="assets/floodsafe_risk_map.html"></iframe>
+                <p class="model-note">The interactive map needs internet for the base map.</p>
+                <figure>
+                    <img loading="lazy" src="assets/floodsafe_risk_map.png" alt="Three maps of Pathanamthitta comparing the flood zone, the model’s scores with the locked test area outlined, and where the model agreed or disagreed with the flood map.">
+                    <figcaption>Left: KSDMA flood zone. Middle: model's risk score (locked area outlined). Right: model vs answer key.</figcaption>
+                </figure>
+            </div>
+            <aside class="model-block limitations">
+                <h3>What this model does NOT prove</h3>
+                <ul>
+                    <li>The flood zones come from a computer model, not from real observed floods. “Not in the zone” does not mean “safe”.</li>
+                    <li>Flash floods, drainage problems and landslides are not covered.</li>
+                    <li>Part of what the model learns is simply terrain rules, such as how water follows the shape of the land.</li>
+                    <li>We have only about five independent past floods to check against.</li>
+                    <li>Each tile covers about 0.7 km², so individual streets cannot be seen.</li>
+                    <li>The 0.5 cutoff is a default. It is the score at which a tile gets flagged. For real warnings, missing a flood is worse than a false alarm, so the cutoff must be chosen carefully later.</li>
+                    <li>This is a student prototype and sends no real alerts.</li>
+                </ul>
+            </aside>
+            <div class="model-credits">
+                <h3>Data and credits</h3>
+                <p>Flood zones: KSDMA / KSEOC Risk Lab. Elevation: SRTM. River and drainage data: MERIT Hydro. Land cover: ESA WorldCover. Radar check: Sentinel-1.</p>
+            </div>
+        </section>
+    </main>
+    <footer data-site-footer></footer>
+</body>
+</html>

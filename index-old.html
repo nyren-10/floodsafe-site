@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102e31">
+    <meta name="description"
+        content="Floodsafe is a student prototype that explores flood risk, population and evacuation planning for Pathanamthitta, Kerala.">
+    <title>Floodsafe — Understand exposure. Plan with care.</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+
+<body><a class="skip" href="#main">Skip to content</a>
+    <header><a class="brand" href="#" aria-label="Floodsafe home"><svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 2 29 9v14l-13 7L3 23V9Z" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M6 17q5-6 10 0t10 0M6 22q5-6 10 0t10 0" fill="none" stroke="currentColor" stroke-width="2" />
+            </svg>floodsafe<span class="brand-dot">.</span></a>
+        <nav aria-label="Main navigation"><a href="#overview">Overview</a><a href="#workflow">How it works</a><a
+                href="#vision">Our vision</a><a href="#the-data">The data</a><a href="#first-model">First model</a><a href="#project-log">Project log</a><a class="nav-cta" href="#prototype">Explore the prototype
+                <span>↗</span></a></nav>
+    </header>
+    <main id="main">
+        <section class="hero">
+            <div class="hero-copy">
+                <!-- BEGIN HERO COPY -->
+                <p class="eyebrow"><span class="status-dot"></span> GIS RESEARCH &amp; FLOOD PLANNING</p>
+                <h1>Understand exposure.<br>Plan with <em>care.</em></h1>
+                <p class="intro">Floodsafe is a student prototype for Pathanamthitta, Kerala. It looks at the land to find which areas are more likely to flood, and who lives there. The aim is to help planners think about evacuation before the water arrives.</p>
+                <div class="actions"><a class="button" href="#workflow">See how it works <span>↓</span></a><a
+                        class="text-link" href="#vision">Explore our vision ↗</a></div>
+                <p class="hero-note"><span class="status-dot"></span> Early-stage prototype · Built for learning, designed for impact · Not a live warning system</p>
+                <!-- END HERO COPY -->
+            </div>
+            <div class="map-scene">
+                <div class="map-top"><span><i class="status-dot"></i> SPATIAL EXPLORER</span><span>ILLUSTRATIVE
+                        VIEW</span></div><svg class="terrain" viewBox="0 0 600 500" role="img"
+                    aria-labelledby="map-title map-desc">
+                    <title id="map-title">Illustration of a geographic area divided into hexagonal cells</title>
+                    <desc id="map-desc">A stylized river flows through an area of roads, buildings, and hexagons. This
+                        conceptual illustration is not a real map or population estimate.</desc>
+                    <defs>
+                        <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+                            <path d="M36 0H0V36" fill="none" stroke="#ceded5" stroke-width=".6" />
+                        </pattern>
+                        <pattern id="hex" width="66" height="114.3" patternUnits="userSpaceOnUse">
+                            <polygon points="33,0 66,19.05 66,57.150000000000006 33,76.2 0,57.150000000000006 0,19.05"
+                                fill="#3e9d7860" stroke="#4e9477" stroke-width="1" />
+                            <polygon points="0,-57.150000000000006 33,-38.1 33,0 0,19.05 -33,0 -33,-38.1"
+                                fill="#3e9d7860" stroke="#4e9477" stroke-width="1" />
+                            <polygon points="66,-57.150000000000006 99,-38.1 99,0 66,19.05 33,0 33,-38.1"
+                                fill="#3e9d7860" stroke="#4e9477" stroke-width="1" />
+                            <polygon points="0,57.15 33,76.2 33,114.3 0,133.35 -33,114.3 -33,76.2" fill="#3e9d7860"
+                                stroke="#4e9477" stroke-width="1" />
+                            <polygon points="66,57.15 99,76.2 99,114.3 66,133.35 33,114.3 33,76.2" fill="#3e9d7860"
+                                stroke="#4e9477" stroke-width="1" />
+                        </pattern>
+                        <filter id="shadow">
+                            <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity=".12" />
+                        </filter>
+                    </defs>
+                    <rect width="600" height="500" fill="#e6eee5" />
+                    <rect width="600" height="500" fill="url(#grid)" />
+                    <g fill="none" stroke="#c5d5c6">
+                        <path
+                            d="M-40 60Q120-60 270 90T650 80M-40 80Q120-40 270 110T650 100M-40 100Q120-20 270 130T650 120M-30 410Q150 270 320 390T650 430M-30 430Q150 290 320 410T650 450M-30 450Q150 310 320 430T650 470" />
+                    </g>
+                    <path d="M380-40C220 90 490 120 380 250S270 340 410 540" stroke="#a6cdd0" stroke-width="70"
+                        fill="none" />
+                    <path d="M380-40C220 90 490 120 380 250S270 340 410 540" stroke="#bddbdd" stroke-width="42"
+                        fill="none" />
+                    <g stroke="#fffdf5" stroke-width="11" fill="none">
+                        <path d="M-20 320 620 170M130-20 250 530M-20 120 600 430" />
+                    </g>
+                    <g stroke="#c6c7b7" stroke-width="1.2" fill="none">
+                        <path d="M-20 320 620 170M130-20 250 530M-20 120 600 430" />
+                    </g>
+                    <g fill="#c8cec0" stroke="#f6f6ee" stroke-width="3">
+                        <path
+                            d="m75 166 44-10 9 35-44 10ZM150 199l39-8 7 28-39 8ZM90 224l38-8 8 31-38 8ZM222 143l48-10 8 34-48 10ZM225 330l44-10 9 35-44 10ZM460 284l35-10 13 40-35 10ZM485 330l30-10 10 32-30 10ZM70 344l54-15 10 36-54 15Z" />
+                    </g>
+                    <path d="m80 150 166-49 110 84-32 157-162 43-99-107Z" fill="url(#hex)" stroke="#26745b"
+                        stroke-width="2" stroke-dasharray="7 5" />
+                    <g fill="#1d6853">
+                        <circle cx="133" cy="199" r="3" />
+                        <circle cx="143" cy="204" r="3" />
+                        <circle cx="155" cy="199" r="3" />
+                        <circle cx="193" cy="244" r="3" />
+                        <circle cx="205" cy="239" r="3" />
+                        <circle cx="212" cy="250" r="3" />
+                        <circle cx="232" cy="181" r="3" />
+                        <circle cx="241" cy="192" r="3" />
+                        <circle cx="257" cy="185" r="3" />
+                        <circle cx="173" cy="302" r="3" />
+                        <circle cx="189" cy="309" r="3" />
+                        <circle cx="200" cy="298" r="3" />
+                        <circle cx="266" cy="278" r="3" />
+                        <circle cx="279" cy="286" r="3" />
+                    </g>
+                    <g filter="url(#shadow)">
+                        <rect x="342" y="325" width="218" height="83" rx="9" fill="#fffef8" /><text x="360" y="351"
+                            fill="#718079" font-size="10" font-family="sans-serif" letter-spacing="1">FROM BOUNDARY TO
+                            INSIGHT</text><text x="360" y="377" fill="#183d35" font-size="17"
+                            font-family="sans-serif">Smaller cells. Clearer context.</text><text x="360" y="395"
+                            fill="#718079" font-size="10" font-family="sans-serif">H3 spatial indexing · Concept
+                            illustration</text>
+                    </g>
+                    <g fill="#294e44" font-family="sans-serif" font-size="12"><text x="42" y="62">N ↑</text><text x="43"
+                            y="466">SELECTED AREA</text></g>
+                </svg>
+                <div class="map-bottom"><span><b class="key-hex"></b> Analysis boundary</span><span><b
+                            class="key-dot"></b> Illustrative population</span></div>
+            </div>
+        </section>
+        <!-- BEGIN HERO DISTRICT FACTS -->
+        <div class="context-strip">
+            <span>THE PLACE <strong>Pathanamthitta, Kerala</strong></span>
+            <span>THE METHOD <strong>Terrain data + flood maps + population</strong></span>
+            <span>THE STATUS <strong>First flood-risk model trained</strong></span>
+        </div>
+        <dl class="context-strip district-stats" aria-label="Pathanamthitta in numbers">
+            <div><dt>Map tiles</dt><dd>3,534</dd><dd>Six-sided tiles, about 0.7 km² each.</dd></div>
+            <div><dt>Tiles inside the 10-year flood zone</dt><dd>552</dd><dd>This zone shows how far a flood with a 1 in 10 chance each year could reach.</dd></div>
+            <div><dt>People living in the district</dt><dd>~1.13 million</dd><dd>WorldPop population estimate for 2020.</dd></div>
+        </dl>
+        <p class="district-gloss">GIS means using maps to study places. Terrain data describes the height and shape of the land.</p>
+        <!-- END HERO DISTRICT FACTS -->
+        <section id="overview" class="section overview">
+            <div>
+                <p class="eyebrow">01 / THE CHALLENGE</p>
+                <h2>A boundary on a map.<br>A community behind it.</h2>
+            </div>
+            <div class="section-copy">
+                <p>Flood planning needs more than a location. It needs an understanding of the people within it.
+                    Floodsafe explores how GIS and population data can make that first step easier.</p>
+                <p>Our first prototype let a user select an area, divide it into H3 hexagons, estimate its population, and
+                    export the results. We have since added a first flood-risk model for Pathanamthitta, Kerala, which
+                    scores each hexagon by how likely it is to sit in a known flood zone. The next job is to connect that
+                    risk to routes, shelters and people.</p>
+                <div class="inline-note"><span>↗</span>
+                    <p><strong>Our aim</strong><br>Help planners understand potential evacuation demand before
+                        connecting that demand to routes, shelters, and resources.</p>
+                </div>
+            </div>
+        </section>
+        <section id="workflow" class="section workflow">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">02 / THE CURRENT WORKFLOW</p>
+                    <h2>From a place to a<br>population estimate.</h2>
+                </div>
+                <p>Six steps turn a selected geographic area into structured, exportable spatial data.</p>
+            </div>
+            <ol class="steps">
+                <li><span>01</span>
+                    <h3>Find a place</h3>
+                    <p>Search for a location and navigate to the relevant area on an interactive map.</p>
+                </li>
+                <li><span>02</span>
+                    <h3>Draw a boundary</h3>
+                    <p>Select a polygon or rectangle around the campus, neighborhood, or area of interest.</p>
+                </li>
+                <li><span>03</span>
+                    <h3>Divide into hexagons</h3>
+                    <p>Use H3 spatial indexing to organize the selected area into smaller analysis cells.</p>
+                </li>
+                <li><span>04</span>
+                    <h3>Estimate population</h3>
+                    <p>Use population-density data. WorldPop retrieval is intended; an assumed demo density provides an
+                        offline fallback.</p>
+                </li>
+                <li><span>05</span>
+                    <h3>Explore the map</h3>
+                    <p>Visualize estimated distribution. Population markers are illustrative, not individual people’s
+                        locations.</p>
+                </li>
+                <li><span>06</span>
+                    <h3>Export the results</h3>
+                    <p>Review the results table and download a CSV for further analysis and comparison.</p>
+                </li>
+            </ol>
+            <div class="hex-explainer"><span class="hex-symbol">⬡</span>
+                <div>
+                    <h3>Why hexagons?</h3>
+                    <p>A single total hides local differences. H3 cells give each small area its own identity. In
+                        Pathanamthitta, the same grid carries both the flood-risk score and the population estimate, so we
+                        can compare them tile by tile.</p>
+                </div><span class="mono">H3 / SPATIAL INDEX</span>
+            </div>
+        </section>
+        <!-- BEGIN WHERE WE’RE HEADING -->
+        <section id="vision" class="section geography">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / WHERE WE’RE HEADING</p>
+                    <h2>Where we started.<br><em>Where we are</em> now.</h2>
+                </div>
+                <p>We began by testing our tools on a small campus. We then moved to a real flood-prone district, where the data is stronger.</p>
+            </div>
+            <ol class="locations district-journey">
+                <li class="location">
+                    <div class="location-top"><span class="pill">WHERE WE STARTED</span><span>01</span></div>
+                    <h3>Udaipur, Rajasthan.</h3>
+                    <p>A campus area was our test ground for drawing boundaries, hexagon tiles, population estimates and map views.</p>
+                    <div class="location-foot">Focus <strong>Validate the tools</strong></div>
+                </li>
+                <li class="location future" aria-current="step">
+                    <div class="location-top"><span class="pill">WHERE WE ARE NOW</span><span>02</span></div>
+                    <h3>Pathanamthitta, Kerala.</h3>
+                    <span class="pill journey-badge">You are here</span>
+                    <p>We chose this district because its river gauge and dam data are the best verified. Floods in 2018, 2019, 2021 and 2026 give us past events to learn from.</p>
+                    <p>A river gauge measures the water level.</p>
+                    <div class="location-foot">Focus <strong>Train and test a flood-risk model</strong></div>
+                </li>
+                <li class="location journey-next">
+                    <div class="location-top"><span class="pill">WHAT COMES NEXT</span><span>03</span></div>
+                    <h3>From risk to action.</h3>
+                    <p>Add rainfall, river levels, roads and shelters, then replay past floods to check whether warnings would have come early enough.</p>
+                    <div class="location-foot">Focus <strong>Connect risk to routes and shelters</strong></div>
+                </li>
+            </ol>
+            <p class="journey-note">Alappuzha was our first idea, but we switched to Pathanamthitta because its data was easier to verify.</p>
+        </section>
+        <!-- END WHERE WE’RE HEADING -->
+        <!-- BEGIN THE DATA HTML -->
+        <section id="the-data" class="section" aria-labelledby="data-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">04 / THE DATA</p>
+                    <h2 id="data-heading">What the model <em>learns from</em>.</h2>
+                </div>
+                <p>Our model only knows what we give it. Here is every kind of data we used, where it comes from, and what it is used for.</p>
+            </div>
+            <h3>Three jobs for data</h3>
+            <div class="architecture-flow">
+                <article>
+                    <div class="model-card-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l7-13 5 9 3-5 5 9z"/></svg></div>
+                    <h4>The clues</h4>
+                    <p>Facts about the land that the model reads: elevation, slope, height above the nearest river, how much land drains into a tile, and land cover.</p>
+                </article>
+                <article>
+                    <div class="model-card-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg></div>
+                    <h4>The answer key</h4>
+                    <p>KSDMA flood maps. They tell the model which tiles are in the flood zone, so it has right answers to learn from.</p>
+                </article>
+                <article>
+                    <div class="model-card-top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z M7 12l3 3 7-7"/></svg></div>
+                    <h4>The independent check</h4>
+                    <p>Satellite radar flood maps. The model never sees these. We use them only to check its work afterwards.</p>
+                </article>
+            </div>
+            <p class="journey-note">We never feed the answers into the clues. If we did, the model would just copy them instead of learning.</p>
+            <h3 class="data-subheading">Datasets</h3>
+            <div class="locations">
+                <article class="location">
+                    <h4>Flood zone maps (KSDMA)</h4>
+                    <p>Maps of areas likely to flood in a 10, 25, 50, 100, 200 or 500-year flood. A 10-year flood is small and common. A 500-year flood is huge and rare.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>answer key.</dd>
+                        <dt>Source</dt><dd>KSDMA / KSEOC Risk Lab.</dd>
+                    </dl>
+                    <p class="data-note">Computer-made maps, not records of real floods. Reference use only.</p>
+                </article>
+                <article class="location">
+                    <h4>Elevation</h4>
+                    <p>How high each piece of land is above sea level, and how steep it is.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>clues.</dd>
+                        <dt>Source</dt><dd>SRTM, 30 m.</dd>
+                    </dl>
+                </article>
+                <article class="location">
+                    <h4>Height above nearest river (HAND)</h4>
+                    <p>How far above the closest river a piece of land sits. Low land near a river floods more easily.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>clues.</dd>
+                        <dt>Source</dt><dd>MERIT Hydro.</dd>
+                    </dl>
+                </article>
+                <article class="location">
+                    <h4>Upstream area</h4>
+                    <p>How much land drains toward a tile. A bigger catchment means more water can arrive.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>clues.</dd>
+                        <dt>Source</dt><dd>MERIT Hydro.</dd>
+                    </dl>
+                </article>
+                <article class="location">
+                    <h4>Land cover</h4>
+                    <p>Whether land is trees, crops, buildings, water, wetland and so on.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>clues.</dd>
+                        <dt>Source</dt><dd>ESA WorldCover.</dd>
+                    </dl>
+                    <p class="data-note">Almost the whole district counts as tree cover, so this clue adds little.</p>
+                </article>
+                <article class="location">
+                    <h4>Satellite radar flood maps</h4>
+                    <p>Radar images that can see water through clouds. We compared flood-time images with a dry-season baseline.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>independent check.</dd>
+                        <dt>Source</dt><dd>Sentinel-1.</dd>
+                    </dl>
+                    <p class="data-note">Radar cannot see under trees or around buildings, and each map is a single snapshot.</p>
+                </article>
+                <article class="location">
+                    <h4>Population</h4>
+                    <p>An estimate of how many people live in each tile, about 1.13 million in the district.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>later, to work out who needs shelter. Not used by the flood model.</dd>
+                        <dt>Source</dt><dd>WorldPop 2020.</dd>
+                    </dl>
+                </article>
+                <article class="location">
+                    <h4>Map grid</h4>
+                    <p>3,534 hexagon tiles of about 0.7 km² each, covering about 99% of the district.</p>
+                    <dl class="location-foot">
+                        <dt>Used for</dt><dd>organising everything.</dd>
+                        <dt>Source</dt><dd>H3 spatial index.</dd>
+                    </dl>
+                </article>
+            </div>
+            <details>
+                <summary>What we chose not to use <span aria-hidden="true">+</span></summary>
+                <ul>
+                    <li>Only the 2018 flood: it was extreme, and a model trained only on it would learn 'near a river means flooded'.</li>
+                    <li>Population as a clue: it describes who is exposed, not where water goes.</li>
+                    <li>District-level 2018 tables: too coarse to label individual tiles.</li>
+                    <li>Kaggle flood tables: district level only, and their licences are unverified.</li>
+                    <li>Two older datasets that did not match our region or dates.</li>
+                </ul>
+            </details>
+            <aside class="limitations" aria-labelledby="data-needed">
+                <p class="eyebrow">STILL MISSING</p>
+                <h3 id="data-needed">What we still need</h3>
+                <ul class="data-checklist">
+                    <li><span aria-hidden="true">☐</span> Rainfall, observed and forecast</li>
+                    <li><span aria-hidden="true">☐</span> River gauge levels and dam releases</li>
+                    <li><span aria-hidden="true">☐</span> Roads, bridges and shelter locations</li>
+                    <li><span aria-hidden="true">☐</span> A radar flood map for the 2026 flood</li>
+                    <li><span aria-hidden="true">☐</span> Official camp lists and capacities</li>
+                </ul>
+                <p>Access to river and dam data is still unconfirmed.</p>
+            </aside>
+            <div class="model-credits">
+                <h3>Credits and licences</h3>
+                <p>Flood zones: KSDMA / KSEOC Risk Lab (reference use only). Elevation: SRTM (public domain). Land cover: ESA WorldCover (CC BY 4.0). Population: WorldPop (CC BY 4.0). River and drainage data: MERIT Hydro (licence being checked). Radar: Sentinel-1 / Copernicus.</p>
+            </div>
+        </section>
+        <!-- END THE DATA HTML -->
+        <!-- BEGIN FIRST MODEL HTML -->
+        <section id="first-model" class="section workflow" aria-labelledby="model-title">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">05 / FIRST MODEL</p>
+                    <h2 id="model-title">Teaching a model to spot<br><em>flood-prone</em> land.</h2>
+                </div>
+                <p>We trained our first model for Pathanamthitta, Kerala. It reads facts about the land and guesses which map tiles sit inside a known flood zone. This is a first step, not a live flood warning.</p>
+            </div>
+            <div class="location model-question">
+                <span class="hex-symbol" aria-hidden="true">⬡</span>
+                <div>
+                    <h3>The question it answers</h3>
+                    <strong>Is this map tile inside the 10-year flood zone? Yes or no.</strong>
+                    <p>The district is divided into 3,534 hexagon tiles, each about 0.7 km². 552 of them (15.6%) are in the flood zone.</p>
+                    <p>A 10-year flood is a flood of a size that has about a 1 in 10 chance of happening in any given year.</p>
+                </div>
+            </div>
+            <div class="model-block">
+                <h3>How we trained it</h3>
+                <ol class="model-training">
+                    <li class="location">
+                        <div class="model-card-top"><span>01</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z M9 3v16 M15 5v16"/></svg></div>
+                        <h4>The answer key</h4>
+                        <p>KSDMA flood maps tell us which tiles are in the 10-year flood zone. We use them as the right answers. KSDMA is the Kerala State Disaster Management Authority.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>02</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19l7-13 5 9 3-5 5 9z"/></svg></div>
+                        <h4>The clues</h4>
+                        <p>For every tile we gave the model 12 facts: height above sea level, slope, height above the nearest river, how much land drains into it, and 8 land-cover types. Slope means steepness. Land cover describes what covers the ground.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>03</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3z M3 12h18 M11 3v9 M15 12v9"/></svg></div>
+                        <h4>The fair test</h4>
+                        <p>We split the district into 5 areas. The model is always tested on an area it has never seen.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>04</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v10H5z M8 11V7a4 4 0 0 1 8 0v4 M12 15v3"/></svg></div>
+                        <h4>The locked area</h4>
+                        <p>One area was sealed away until the very end and tested only once. This stops us from fooling ourselves.</p>
+                    </li>
+                    <li class="location">
+                        <div class="model-card-top"><span>05</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18 M6 17v-4 M12 17V9 M18 17V4"/></svg></div>
+                        <h4>The result</h4>
+                        <p>The model ranks each tile from low to high flood risk. A higher score means the tile looks more like land in the mapped zone.</p>
+                    </li>
+                </ol>
+            </div>
+            <div class="model-block">
+                <h3>The fair test, shown simply</h3>
+                <figure class="location model-folds">
+                    <svg viewBox="0 0 270 184" role="img" aria-labelledby="fold-title fold-desc">
+                        <title id="fold-title">Five areas used to test the model</title>
+                        <desc id="fold-desc">Illustration of four numbered test areas and a locked fifth area. The outlined numbered area is hidden from the model.</desc>
+                        <defs>
+                            <pattern id="model-grid" width="18" height="31.18" patternUnits="userSpaceOnUse">
+                                <path d="M9 0l9 5.2v10.39l-9 5.2-9-5.2V5.2z M0 15.59l-9 5.2v10.39l9 5.2 9-5.2V20.79z M18 15.59l-9 5.2" fill="none" stroke="#163b35" stroke-opacity=".24"/>
+                            </pattern>
+                            <path id="model-hex" d="M0-46l40 23v46L0 46l-40-23v-46z"/>
+                        </defs>
+                        <g transform="translate(55 55)" data-model-area="1" class="model-hidden-area">
+                            <use href="#model-hex" fill="#bddbdd"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">1</text>
+                        </g>
+                        <g transform="translate(135 55)" data-model-area="2">
+                            <use href="#model-hex" fill="#b5d397"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">2</text>
+                        </g>
+                        <g transform="translate(95 124)" data-model-area="3">
+                            <use href="#model-hex" fill="#c8cec0"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">3</text>
+                        </g>
+                        <g transform="translate(175 124)" data-model-area="4">
+                            <use href="#model-hex" fill="#a8b574"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">4</text>
+                        </g>
+                        <g transform="translate(215 55)" data-model-area="5">
+                            <use href="#model-hex" fill="#e1e9dc"/><use class="model-outline" href="#model-hex" fill="url(#model-grid)"/>
+                            <text text-anchor="middle" y="5">Locked</text>
+                        </g>
+                    </svg>
+                    <div>
+                        <div class="model-controls" role="group" aria-label="Choose a test">
+                            <button type="button" class="button" data-model-test="1" aria-pressed="true">Test 1</button>
+                            <button type="button" class="button" data-model-test="2" aria-pressed="false">Test 2</button>
+                            <button type="button" class="button" data-model-test="3" aria-pressed="false">Test 3</button>
+                            <button type="button" class="button" data-model-test="4" aria-pressed="false">Test 4</button>
+                        </div>
+                        <p class="model-state" aria-live="polite">Area 1 is hidden from the model.</p>
+                        <p>Locked area: tested only once.</p>
+                    </div>
+                    <figcaption>Neighbouring tiles look alike. If we split randomly, the model would cheat by memorising neighbours. Splitting by area prevents that.</figcaption>
+                </figure>
+            </div>
+            <div class="model-block">
+                <h3>How it did</h3>
+                <div class="architecture-flow">
+                    <article>
+                        <h4>Locked-area test</h4>
+                        <strong class="model-number">89 of 105</strong>
+                        <p>Flood-zone tiles found. The model also wrongly flagged 51 of 600 other tiles.</p>
+                        <details><summary>What does this mean?<span aria-hidden="true">+</span></summary>
+                            <p>The model missed 16 flood-zone tiles in the area kept for the final test.</p>
+                        </details>
+                    </article>
+                    <article>
+                        <h4>Ranking score (AUC)</h4>
+                        <strong class="model-number">0.964</strong>
+                        <p>AUC measures how often the model puts a flood-zone tile ahead of another tile.</p>
+                        <details><summary>What does this mean?<span aria-hidden="true">+</span></summary>
+                            <p>Pick one flood-zone tile and one other tile at random. The model gives the flood-zone tile the higher score 96.4% of the time. This is not the same as accuracy.</p>
+                        </details>
+                    </article>
+                    <article>
+                        <h4>Whole district, honest scores</h4>
+                        <strong class="model-number">480 of 552</strong>
+                        <p>Flood-zone tiles found (87%). The model flagged 191 extra tiles.</p>
+                        <details><summary>What does this mean?<span aria-hidden="true">+</span></summary>
+                            <p>Each tile got a score from a model that had never seen its area. Across the district, 72 flood-zone tiles were missed.</p>
+                        </details>
+                    </article>
+                </div>
+                <p class="model-note">We never say ‘97% accurate’ or ‘predicts real floods’. These numbers only show how well the model matches the KSDMA flood zone map.</p>
+            </div>
+            <div class="model-block locations">
+                <div class="location">
+                    <h3>Which clues mattered most</h3>
+                    <p>A longer bar means the model relied more on that clue.</p>
+                    <ul class="model-bars">
+                        <li>Upstream area (how much land drains into the tile) <b>0.267</b><span aria-hidden="true" style="--bar: 100.0%"></span></li>
+                        <li>Height above sea level <b>0.226</b><span aria-hidden="true" style="--bar: 84.6%"></span></li>
+                        <li>Height above the nearest river <b>0.158</b><span aria-hidden="true" style="--bar: 59.2%"></span></li>
+                        <li>Slope <b>0.107</b><span aria-hidden="true" style="--bar: 40.1%"></span></li>
+                        <li>Land cover (all 8 types together) <b>Small</b></li>
+                    </ul>
+                    <p>Almost the whole district counts as tree cover, so land cover tells the model very little.</p>
+                </div>
+                <div class="location future">
+                    <h3>Honest vs optimistic scores</h3>
+                    <p><strong>Honest score:</strong> made by a model that never saw that tile's area. We use this for any claim about accuracy.</p>
+                    <p><strong>Optimistic score:</strong> made by a model that already saw the tile. It looks better (about 0.994) but proves nothing. We use it only to draw the map.</p>
+                </div>
+            </div>
+            <div class="model-block">
+                <h3>See the risk map</h3>
+                <iframe title="Interactive model risk scores for Pathanamthitta" loading="lazy" src="assets/floodsafe_risk_map.html"></iframe>
+                <p class="model-note">The interactive map needs internet for the base map.</p>
+                <figure>
+                    <img loading="lazy" src="assets/floodsafe_risk_map.png" alt="Three maps of Pathanamthitta comparing the flood zone, the model’s scores with the locked test area outlined, and where the model agreed or disagreed with the flood map.">
+                    <figcaption>Left: KSDMA flood zone. Middle: model's risk score (locked area outlined). Right: model vs answer key.</figcaption>
+                </figure>
+            </div>
+            <aside class="model-block limitations">
+                <h3>What this model does NOT prove</h3>
+                <ul>
+                    <li>The flood zones come from a computer model, not from real observed floods. “Not in the zone” does not mean “safe”.</li>
+                    <li>Flash floods, drainage problems and landslides are not covered.</li>
+                    <li>Part of what the model learns is simply terrain rules, such as how water follows the shape of the land.</li>
+                    <li>We have only about five independent past floods to check against.</li>
+                    <li>Each tile covers about 0.7 km², so individual streets cannot be seen.</li>
+                    <li>The 0.5 cutoff is a default. It is the score at which a tile gets flagged. For real warnings, missing a flood is worse than a false alarm, so the cutoff must be chosen carefully later.</li>
+                    <li>This is a student prototype and sends no real alerts.</li>
+                </ul>
+            </aside>
+            <div class="model-credits">
+                <h3>Data and credits</h3>
+                <p>Flood zones: KSDMA / KSEOC Risk Lab. Elevation: SRTM. River and drainage data: MERIT Hydro. Land cover: ESA WorldCover. Radar check: Sentinel-1.</p>
+            </div>
+        </section>
+        <!-- END FIRST MODEL HTML -->
+        <!-- BEGIN PROJECT LOG HTML -->
+        <section class="section" id="project-log" aria-labelledby="log-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">06 / PROJECT LOG</p>
+                    <h2 id="log-heading">Our journey, <em>step by step.</em></h2>
+                </div>
+                <p>This page grows as we do. Here is what we have done so far, and we will add each new chapter below.</p>
+            </div>
+            <div class="log-columns">
+                <div>
+                    <h3>Journey timeline</h3>
+                    <p class="eyebrow" id="log-done">DONE</p>
+                    <ol class="log-timeline" aria-labelledby="log-done">
+                        <li>
+                            <h4>Picking the place</h4>
+                            <p>We compared Alappuzha and Ernakulam, then chose Pathanamthitta because its river gauge and dam data are the best verified.</p>
+                            <p class="log-gloss">A river gauge measures the water level.</p>
+                        </li>
+                        <li>
+                            <h4>Building the map grid</h4>
+                            <p>We split the district into 3,534 hexagon tiles, each about 0.7 km², covering about 99% of the district.</p>
+                        </li>
+                        <li>
+                            <h4>Collecting the data</h4>
+                            <p>We made a 36-item checklist of datasets: flood maps, elevation, land cover and population. Everything the first model needs is in hand.</p>
+                            <p class="log-gloss">A dataset is a collection of facts. Elevation means height above sea level. Land cover describes what covers the ground.</p>
+                        </li>
+                        <li>
+                            <h4>Checking with satellite radar</h4>
+                            <p>We built flood maps from 8 radar snapshots (Sentinel-1). Radar caught 101 tiles, and 97 of them were already inside the KSDMA flood zone.</p>
+                            <p class="log-gloss">Sentinel-1 uses radio waves to see the ground through clouds. KSDMA is the Kerala State Disaster Management Authority.</p>
+                        </li>
+                        <li>
+                            <h4>Training the first model</h4>
+                            <p>We compared three models and chose a random forest. We tested it on areas it had never seen, and on one locked area tested only once.</p>
+                            <p class="log-gloss">A random forest combines many sets of yes-or-no questions to give each tile a score.</p>
+                        </li>
+                        <li>
+                            <h4>Drawing the risk map</h4>
+                            <p>We turned the scores into an interactive map and a three-panel picture.</p>
+                        </li>
+                    </ol>
+                    <p class="eyebrow" id="log-next">COMING NEXT</p>
+                    <ol class="log-timeline log-next" start="7" aria-labelledby="log-next">
+                        <li>
+                            <h4>Rain, river and dam data</h4>
+                            <p>Check which measurements we can use to track changing conditions.</p>
+                        </li>
+                        <li>
+                            <h4>Replaying past floods</h4>
+                            <p>Use records from earlier floods to see how early a warning might have reached people.</p>
+                        </li>
+                        <li>
+                            <h4>Roads, shelters and routes</h4>
+                            <p>Look for ways to reach shelters while avoiding flooded roads.</p>
+                        </li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 id="log-updates">Updates</h3>
+                    <ul class="log-updates" aria-labelledby="log-updates">
+                        <!-- ADD NEW UPDATES HERE, NEWEST FIRST -->
+                        <li class="location">
+                            <h4>First model trained, tested and mapped</h4>
+                            <p>Our first model is trained and tested on Pathanamthitta. It matches the KSDMA flood zone map well, but it does not yet predict real floods. Next up: rain, river and dam data.</p>
+                            <a class="button" href="#first-model">See the model section ↑</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <p class="journey-note">Numbers here reflect our own runs. We update this page as the project changes.</p>
+        </section>
+        <!-- END PROJECT LOG HTML -->
+        <section id="simulation" class="section media-section">
+            <div>
+                <p class="eyebrow">07 / SEE THE VISION</p>
+                <h2>A closer look at<br>the planned experience.</h2>
+                <p>This video shows our planned evacuation-planning workflow, from understanding who might be exposed to coordinating help. It is a concept simulation, not a working system.</p>
+            </div>
+            <div class="video-frame">
+                <video controls preload="metadata" playsinline>
+                <source src="https://34ljcwmn7lfmlbsu.public.blob.vercel-storage.com/Video%20Simulation.mp4" type="video/mp4">
+                 Your browser does not support video playback.
+                </video>
+            </div>
+        </section>
+        <section id="architecture" class="section architecture">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">08 / THE SYSTEM VISION</p>
+                    <h2>Better context.<br>More informed decisions.</h2>
+                </div>
+                <p>The architecture extends beyond our population prototype and first flood-risk model. These capabilities are proposed and
+                    require implementation and validation.</p>
+            </div>
+            <div class="architecture-flow">
+                <article><span class="arch-num">INPUTS</span>
+                    <h3>Understand the terrain</h3>
+                    <p>Population grids, roads, shelters, elevation, historical inundation, rainfall, and water-level
+                        observations.</p>
+                    <ul>
+                        <li>Geographic and population data</li>
+                        <li>Weather and terrain context</li>
+                    </ul>
+                </article>
+                <article><span class="arch-num">ANALYSIS</span>
+                    <h3>Evaluate the options</h3>
+                    <p>Combine flood-exposure modeling with route accessibility and shelter-capacity allocation.</p>
+                    <ul>
+                        <li>Risk-aware route evaluation</li>
+                        <li>Capacity-aware allocation</li>
+                    </ul>
+                </article>
+                <article><span class="arch-num">COORDINATION</span>
+                    <h3>Support human action</h3>
+                    <p>Present suggested routes and rescue priorities to decision-makers, with human authorization for
+                        public alerts.</p>
+                    <ul>
+                        <li>Command-center decision support</li>
+                        <li>Human-approved communication</li>
+                    </ul>
+                </article>
+            </div>
+            <details>
+                <summary>Explore the proposed architecture <span>+</span></summary>
+                <div class="architecture-detail">
+                    <div>
+                        <h3>Forecast and spatial context</h3>
+                        <p>Our first model is a random forest that scores flood-zone risk for each tile. Other models may
+                            be tested later. PostgreSQL with PostGIS would hold roads, shelter locations, and spatial
+                            data.</p>
+                    </div>
+                    <div>
+                        <h3>Routing and allocation</h3>
+                        <p>The proposed engine would penalize risky routes, exclude inaccessible roads, allocate shelter
+                            capacity, and place stranded locations into a rescue queue. Routing rules and thresholds
+                            would need local validation.</p>
+                    </div>
+                    <div>
+                        <h3>Communication and oversight</h3>
+                        <p>The written architecture proposes geofenced CAP messages for cell broadcast, explicitly
+                            authorized by a human official. Shelter updates and field reports would inform the planning
+                            view.</p>
+                    </div>
+                    <p class="detail-note">Design note: the supplied diagram shows an earlier SMS delivery concept. This
+                        overview follows the written architecture’s later cell-broadcast proposal. Neither communication
+                        system is represented as operational.</p>
+                </div>
+            </details>
+        </section>
+        <section id="prototype" class="prototype-section section">
+            <div>
+                <p class="eyebrow">09 / EXPLORE THE FOUNDATION</p>
+                <h2>The population<br>prototype.</h2>
+                <p>Select a boundary. Examine spatial estimates. Export the result. The prototype focuses on making
+                    population data easier to explore.</p>
+                <div class="tags">
+                    <span>Python</span><span>Streamlit</span><span>Folium</span><span>H3</span><span>Shapely</span><span>Pandas</span><span>GeoPy
+                        / OSM</span></div>
+            </div>
+            <div class="prototype-placeholder"><span class="window-dots" aria-hidden="true">● ● ●</span>
+                <div class="terminal-symbol" aria-hidden="true">⌘</div>
+                <div class="prototype-status-wrapper">
+                    <span class="pill pill-live"><span class="live-dot"></span> PROTOTYPE LIVE</span>
+                </div>
+                <h3>Interactive Map Simulation</h3>
+                <p>Explore the live evacuation studio with dynamic boundary selection, H3 population estimates, flood overlays, and shelter routing.</p>
+                <div class="prototype-actions">
+                    <a class="prototype-btn" href="https://map-simulation-three.vercel.app/" target="_blank" rel="noopener noreferrer">
+                        Launch Prototype <span>↗</span>
+                    </a>
+                </div>
+                <p class="prototype-link-row">
+                    <a href="https://map-simulation-three.vercel.app/" target="_blank" rel="noopener noreferrer">map-simulation-three.vercel.app</a>
+                </p>
+            </div>
+        </section>
+        <section id="roadmap" class="section roadmap">
+            <div>
+                <p class="eyebrow">10 / WHAT COMES NEXT</p>
+                <h2>A first model,<br>with a clear next chapter.</h2>
+            </div>
+            <div class="roadmap-list">
+                <article><span>01</span>
+                    <div>
+                        <h3>Add rain, river and dam data</h3>
+                        <p>Bring in rainfall, river gauge levels and dam releases, so the system can react to what is
+                            happening now. We still need to confirm which gauges share data.</p>
+                    </div>
+                </article>
+                <article><span>02</span>
+                    <div>
+                        <h3>Test on a fresh flood</h3>
+                        <p>Check the model against the 2026 flood and replay past floods. We want to see whether warnings
+                            would have come early enough, and how many false alarms they would raise.</p>
+                    </div>
+                </article>
+                <article><span>03</span>
+                    <div>
+                        <h3>Connect roads and shelters</h3>
+                        <p>Add roads and shelter locations from OpenStreetMap, then work out routes that avoid flooded
+                            roads without overfilling any shelter.</p>
+                    </div>
+                </article>
+                <article><span>04</span>
+                    <div>
+                        <h3>Preview alerts and listen to people on the ground</h3>
+                        <p>Show an example alert marked 'Exercise' that is sent to no one, and ask people who work in
+                            disaster response what they think.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <aside class="limitations"><span class="eyebrow">RESEARCH STATUS</span>
+            <h3>Promising direction. Important limits.</h3>
+            <p>Floodsafe is an early-stage student prototype, not a validated operational system. Our first model matches
+                a computer-made flood zone map; it does not yet predict real floods. There is no live rainfall or river
+                data, no verified evacuation routing, and no real alerts. Population estimates depend on data quality and
+                resolution.</p>
+        </aside>
+    </main>
+    <footer><a class="brand" href="#">floodsafe<span class="brand-dot">.</span></a>
+        <p>Geographic insight. A foundation for safer planning.</p><a href="#main">Back to top ↑</a>
+    </footer>
+    <script src="app.js"></script>
+</body>
+
+</html>
