@@ -1,0 +1,96 @@
+The Challenge
+BEFORE | index.html lines 137-139
+<p>The current prototype lets a user select an area, divide it into H3 hexagons, estimate its
+                    population, and export the results. It establishes a foundation for future flood-exposure analysis
+                    and evacuation planning.</p>
+
+AFTER | index.html lines 137-140
+<p>Our first prototype let a user select an area, divide it into H3 hexagons, estimate its population, and
+                    export the results. We have since added a first flood-risk model for Pathanamthitta, Kerala, which
+                    scores each hexagon by how likely it is to sit in a known flood zone. The next job is to connect that
+                    risk to routes, shelters and people.</p>
+
+Why hexagons?
+BEFORE | index.html lines 185-186
+<p>A single total hides local differences. H3 cells give each small area a spatial identity, helping
+                        organize estimates and creating a common grid for future flood-exposure comparisons.</p>
+
+AFTER | index.html lines 186-188
+<p>A single total hides local differences. H3 cells give each small area its own identity. In
+                        Pathanamthitta, the same grid carries both the flood-risk score and the population estimate, so we
+                        can compare them tile by tile.</p>
+
+System vision
+BEFORE | index.html lines 450-452
+<p>The design proposes weather ingestion, elevation and historical inundation data, and an ML
+                            model such as XGBoost. PostgreSQL with PostGIS would hold roads, shelter locations, and
+                            spatial data.</p>
+
+AFTER | index.html lines 452-454
+<p>Our first model is a random forest that scores flood-zone risk for each tile. Other models may
+                            be tested later. PostgreSQL with PostGIS would hold roads, shelter locations, and spatial
+                            data.</p>
+
+What comes next
+BEFORE | index.html lines 502-502
+<h2>A foundation,<br>with a clear next chapter.</h2>
+
+AFTER | index.html lines 504-504
+<h2>A first model,<br>with a clear next chapter.</h2>
+
+01
+BEFORE | index.html lines 507-509
+<h3>Validate the population pipeline</h3>
+                        <p>Test live WorldPop retrieval, evaluate coverage and resolution, and distinguish measured
+                            inputs from demo assumptions.</p>
+
+AFTER | index.html lines 509-511
+<h3>Add rain, river and dam data</h3>
+                        <p>Bring in rainfall, river gauge levels and dam releases, so the system can react to what is
+                            happening now. We still need to confirm which gauges share data.</p>
+
+02
+BEFORE | index.html lines 514-516
+<h3>Add flood-exposure context</h3>
+                        <p>Integrate hazard maps, elevation, rainfall, and water-level information to explore which
+                            areas may be affected.</p>
+
+AFTER | index.html lines 516-518
+<h3>Test on a fresh flood</h3>
+                        <p>Check the model against the 2026 flood and replay past floods. We want to see whether warnings
+                            would have come early enough, and how many false alarms they would raise.</p>
+
+03
+BEFORE | index.html lines 521-523
+<h3>Connect routes and shelter capacity</h3>
+                        <p>Investigate road-network accessibility, shelter availability, and allocation constraints
+                            using validated local data.</p>
+
+AFTER | index.html lines 523-525
+<h3>Connect roads and shelters</h3>
+                        <p>Add roads and shelter locations from OpenStreetMap, then work out routes that avoid flooded
+                            roads without overfilling any shelter.</p>
+
+04
+BEFORE | index.html lines 528-530
+<h3>Evaluate with people on the ground</h3>
+                        <p>Assess the system with relevant stakeholders before considering real-world
+                            disaster-management use.</p>
+
+AFTER | index.html lines 530-532
+<h3>Preview alerts and listen to people on the ground</h3>
+                        <p>Show an example alert marked 'Exercise' that is sent to no one, and ask people who work in
+                            disaster response what they think.</p>
+
+Research status
+BEFORE | index.html lines 537-540
+<p>Floodsafe is an early-stage prototype, not a validated operational evacuation system. Estimates depend on
+                data quality, coverage, and resolution. Offline mode uses assumed density. There is no validated
+                flood-depth prediction, real-time forecasting, verified evacuation routing, or live tracking of
+                evacuees. The live WorldPop integration still needs testing.</p>
+
+AFTER | index.html lines 539-542
+<p>Floodsafe is an early-stage student prototype, not a validated operational system. Our first model matches
+                a computer-made flood zone map; it does not yet predict real floods. There is no live rainfall or river
+                data, no verified evacuation routing, and no real alerts. Population estimates depend on data quality and
+                resolution.</p>

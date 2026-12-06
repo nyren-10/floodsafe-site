@@ -1,0 +1,132 @@
+Replacement line numbers refer to the original index.html. Apply from bottom to top.
+
+index.html — replace lines 181–206 (WHERE WE’RE HEADING)
+
+        <!-- BEGIN WHERE WE’RE HEADING -->
+        <section id="vision" class="section geography">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">03 / WHERE WE’RE HEADING</p>
+                    <h2>Where we started.<br><em>Where we are</em> now.</h2>
+                </div>
+                <p>We began by testing our tools on a small campus. We then moved to a real flood-prone district, where the data is stronger.</p>
+            </div>
+            <ol class="locations district-journey">
+                <li class="location">
+                    <div class="location-top"><span class="pill">WHERE WE STARTED</span><span>01</span></div>
+                    <h3>Udaipur, Rajasthan.</h3>
+                    <p>A campus area was our test ground for drawing boundaries, hexagon tiles, population estimates and map views.</p>
+                    <div class="location-foot">Focus <strong>Validate the tools</strong></div>
+                </li>
+                <li class="location future" aria-current="step">
+                    <div class="location-top"><span class="pill">WHERE WE ARE NOW</span><span>02</span></div>
+                    <h3>Pathanamthitta, Kerala.</h3>
+                    <span class="pill journey-badge">You are here</span>
+                    <p>We chose this district because its river gauge and dam data are the best verified. Floods in 2018, 2019, 2021 and 2026 give us past events to learn from.</p>
+                    <p>A river gauge measures the water level.</p>
+                    <div class="location-foot">Focus <strong>Train and test a flood-risk model</strong></div>
+                </li>
+                <li class="location journey-next">
+                    <div class="location-top"><span class="pill">WHAT COMES NEXT</span><span>03</span></div>
+                    <h3>From risk to action.</h3>
+                    <p>Add rainfall, river levels, roads and shelters, then replay past floods to check whether warnings would have come early enough.</p>
+                    <div class="location-foot">Focus <strong>Connect risk to routes and shelters</strong></div>
+                </li>
+            </ol>
+            <p class="journey-note">Alappuzha was our first idea, but we switched to Pathanamthitta because its data was easier to verify.</p>
+        </section>
+        <!-- END WHERE WE’RE HEADING -->
+
+index.html — replace lines 117–119 (HERO DISTRICT FACTS)
+
+        <!-- BEGIN HERO DISTRICT FACTS -->
+        <div class="context-strip">
+            <span>THE PLACE <strong>Pathanamthitta, Kerala</strong></span>
+            <span>THE METHOD <strong>Terrain data + flood maps + population</strong></span>
+            <span>THE STATUS <strong>First flood-risk model trained</strong></span>
+        </div>
+        <dl class="context-strip district-stats" aria-label="Pathanamthitta in numbers">
+            <div><dt>Map tiles</dt><dd>3,534</dd><dd>Six-sided tiles, about 0.7 km² each.</dd></div>
+            <div><dt>Tiles inside the 10-year flood zone</dt><dd>552</dd><dd>This zone shows how far a flood with a 1 in 10 chance each year could reach.</dd></div>
+            <div><dt>People living in the district</dt><dd>~1.13 million</dd><dd>WorldPop population estimate for 2020.</dd></div>
+        </dl>
+        <p class="district-gloss">GIS means using maps to study places. Terrain data describes the height and shape of the land.</p>
+        <!-- END HERO DISTRICT FACTS -->
+
+index.html — replace lines 27–35 (HERO COPY)
+
+                <!-- BEGIN HERO COPY -->
+                <p class="eyebrow"><span class="status-dot"></span> GIS RESEARCH &amp; FLOOD PLANNING</p>
+                <h1>Understand exposure.<br>Plan with <em>care.</em></h1>
+                <p class="intro">Floodsafe is a student prototype for Pathanamthitta, Kerala. It looks at the land to find which areas are more likely to flood, and who lives there. The aim is to help planners think about evacuation before the water arrives.</p>
+                <div class="actions"><a class="button" href="#workflow">See how it works <span>↓</span></a><a
+                        class="text-link" href="#vision">Explore our vision ↗</a></div>
+                <p class="hero-note"><span class="status-dot"></span> Early-stage prototype · Built for learning, designed for impact · Not a live warning system</p>
+                <!-- END HERO COPY -->
+
+index.html — replace lines 8–9 (META DESCRIPTION)
+
+    <meta name="description"
+        content="Floodsafe is a student prototype that explores flood risk, population and evacuation planning for Pathanamthitta, Kerala.">
+
+style.css — append after the final line
+
+/* BEGIN HERO AND DISTRICT JOURNEY */
+.hero h1 em, #vision h2 em { font-style: italic; color: #6c8750; }
+.district-stats { background: var(--paper); border-top: 0; }
+.district-stats > div { display: flex; flex-direction: column; }
+.district-stats dd { margin: 0; color: var(--muted); font-size: 13px; }
+.district-stats dt { font-weight: 600; }
+.district-stats dt + dd {
+    order: -1;
+    font: 600 clamp(26px, 3.2vw, 44px)/1.2 Manrope, sans-serif;
+    letter-spacing: -1.5px;
+    color: var(--ink);
+    margin-bottom: 8px;
+}
+.district-gloss, .journey-note { font-size: 13px; color: var(--muted); }
+.district-gloss { max-width: 1440px; margin: 12px auto 0; padding-inline: 6%; }
+.district-journey {
+    position: relative;
+    list-style: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 24px 0 0;
+    margin: 0;
+}
+.district-journey::before {
+    content: "";
+    position: absolute;
+    top: 8px;
+    left: calc((100% - 48px) / 6);
+    right: calc((100% - 48px) / 6);
+    height: 1px;
+    background: #b8c6ad;
+}
+.district-journey > li { position: relative; display: flex; flex-direction: column; }
+.district-journey > li::before {
+    content: "";
+    position: absolute;
+    top: -22px;
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 12px;
+    background: #73925d;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.district-journey > [aria-current]::before { background: var(--ink); }
+.district-journey h3 { font-size: clamp(22px, 2.4vw, 36px); overflow-wrap: anywhere; }
+.district-journey .location-top { color: var(--muted); }
+.district-journey .location-foot { margin-top: auto; gap: 10px; }
+.journey-badge { align-self: flex-start; margin: -10px 0 14px; background: var(--ink); color: white; }
+.journey-next { background: var(--paper); }
+.journey-next h3 { color: var(--muted); }
+.journey-note { margin: 20px 0 0; }
+@media (max-width: 700px) {
+    .district-journey { grid-template-columns: 1fr; padding: 0 0 0 24px; }
+    .district-journey::before { top: 0; bottom: 0; left: 8px; width: 1px; height: auto; }
+    .district-journey > li::before { left: -22px; top: 32px; }
+}
+@media (max-width: 520px) {
+    .district-stats { grid-template-columns: 1fr; }
+}
+/* END HERO AND DISTRICT JOURNEY */

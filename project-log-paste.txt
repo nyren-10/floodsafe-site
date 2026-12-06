@@ -1,0 +1,156 @@
+PROJECT LOG — paste into the version before this edit
+
+index.html — insert immediately after <!-- END FIRST MODEL HTML --> (original line 395)
+
+        <!-- BEGIN PROJECT LOG HTML -->
+        <section class="section" id="project-log" aria-labelledby="log-heading">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">05 / PROJECT LOG</p>
+                    <h2 id="log-heading">Our journey, <em>step by step.</em></h2>
+                </div>
+                <p>This page grows as we do. Here is what we have done so far, and we will add each new chapter below.</p>
+            </div>
+            <div class="log-columns">
+                <div>
+                    <h3>Journey timeline</h3>
+                    <p class="eyebrow" id="log-done">DONE</p>
+                    <ol class="log-timeline" aria-labelledby="log-done">
+                        <li>
+                            <h4>Picking the place</h4>
+                            <p>We compared Alappuzha and Ernakulam, then chose Pathanamthitta because its river gauge and dam data are the best verified.</p>
+                            <p class="log-gloss">A river gauge measures the water level.</p>
+                        </li>
+                        <li>
+                            <h4>Building the map grid</h4>
+                            <p>We split the district into 3,534 hexagon tiles, each about 0.7 km², covering about 99% of the district.</p>
+                        </li>
+                        <li>
+                            <h4>Collecting the data</h4>
+                            <p>We made a 36-item checklist of datasets: flood maps, elevation, land cover and population. Everything the first model needs is in hand.</p>
+                            <p class="log-gloss">A dataset is a collection of facts. Elevation means height above sea level. Land cover describes what covers the ground.</p>
+                        </li>
+                        <li>
+                            <h4>Checking with satellite radar</h4>
+                            <p>We built flood maps from 8 radar snapshots (Sentinel-1). Radar caught 101 tiles, and 97 of them were already inside the KSDMA flood zone.</p>
+                            <p class="log-gloss">Sentinel-1 uses radio waves to see the ground through clouds. KSDMA is the Kerala State Disaster Management Authority.</p>
+                        </li>
+                        <li>
+                            <h4>Training the first model</h4>
+                            <p>We compared three models and chose a random forest. We tested it on areas it had never seen, and on one locked area tested only once.</p>
+                            <p class="log-gloss">A random forest combines many sets of yes-or-no questions to give each tile a score.</p>
+                        </li>
+                        <li>
+                            <h4>Drawing the risk map</h4>
+                            <p>We turned the scores into an interactive map and a three-panel picture.</p>
+                        </li>
+                    </ol>
+                    <p class="eyebrow" id="log-next">COMING NEXT</p>
+                    <ol class="log-timeline log-next" start="7" aria-labelledby="log-next">
+                        <li>
+                            <h4>Rain, river and dam data</h4>
+                            <p>Check which measurements we can use to track changing conditions.</p>
+                        </li>
+                        <li>
+                            <h4>Replaying past floods</h4>
+                            <p>Use records from earlier floods to see how early a warning might have reached people.</p>
+                        </li>
+                        <li>
+                            <h4>Roads, shelters and routes</h4>
+                            <p>Look for ways to reach shelters while avoiding flooded roads.</p>
+                        </li>
+                    </ol>
+                </div>
+                <div>
+                    <h3 id="log-updates">Updates</h3>
+                    <ul class="log-updates" aria-labelledby="log-updates">
+                        <!-- ADD NEW UPDATES HERE, NEWEST FIRST -->
+                        <li class="location">
+                            <h4>First model trained, tested and mapped</h4>
+                            <p>Our first model is trained and tested on Pathanamthitta. It matches the KSDMA flood zone map well, but it does not yet predict real floods. Next up: rain, river and dam data.</p>
+                            <a class="button" href="#first-model">See the model section ↑</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <p class="journey-note">Numbers here reflect our own runs. We update this page as the project changes.</p>
+        </section>
+        <!-- END PROJECT LOG HTML -->
+
+style.css — append at the end
+
+/* BEGIN PROJECT LOG CSS */
+#project-log h2 em { color: #6c8750; }
+.log-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 70px);
+}
+#project-log h4 { font: 650 17px/1.4 Manrope, sans-serif; margin: 0 0 8px; }
+.log-timeline, .log-updates { list-style: none; padding: 0; margin: 0; }
+.log-timeline { margin: 0 0 26px 6px; }
+.log-timeline li { position: relative; padding: 0 0 22px 24px; }
+.log-timeline li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: -12px;
+    width: 1px;
+    background: #b8c6ad;
+}
+.log-timeline li::before, .log-next h4::before {
+    content: "";
+    position: absolute;
+    top: 6px;
+    left: -6px;
+    width: 13px;
+    height: 14px;
+    background: var(--green);
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    z-index: 1;
+}
+.log-next h4::before { transform: scale(.7); background: var(--paper); }
+.log-next h4, .log-timeline p { color: var(--muted); }
+.log-next li::before { background: var(--muted); }
+.log-timeline p { font-size: 14px; margin-bottom: 0; }
+.log-timeline .log-gloss { margin-top: 5px; font-size: 13px; }
+.log-timeline li:last-child { padding-bottom: 0; }
+.log-updates { display: grid; gap: 16px; }
+.log-updates time { display: block; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.log-updates time:empty { display: none; }
+.log-updates .button { padding: 10px 16px; }
+@media (max-width: 700px) {
+    .log-columns { grid-template-columns: 1fr; }
+}
+/* END PROJECT LOG CSS */
+
+JavaScript — no addition needed. The button uses the existing #first-model anchor.
+
+Other index.html replacements (original line numbers)
+
+Line 21 — replace with
+                href="#vision">Our vision</a><a href="#first-model">First model</a><a href="#project-log">Project log</a><a class="nav-cta" href="#prototype">Explore the prototype
+
+Line 398 — replace <p class="eyebrow">05 / SEE THE VISION</p>
+                with <p class="eyebrow">06 / SEE THE VISION</p>
+
+Line 412 — replace <p class="eyebrow">06 / THE SYSTEM VISION</p>
+                with <p class="eyebrow">07 / THE SYSTEM VISION</p>
+
+Line 475 — replace <p class="eyebrow">07 / EXPLORE THE FOUNDATION</p>
+                with <p class="eyebrow">08 / EXPLORE THE FOUNDATION</p>
+
+Line 502 — replace <p class="eyebrow">08 / WHAT COMES NEXT</p>
+                with <p class="eyebrow">09 / WHAT COMES NEXT</p>
+
+Example second update — insert this card directly beneath the ADD NEW UPDATES HERE comment, above the existing card. Replace the sample text with your actual news before publishing.
+
+<li class="location">
+    <time datetime="YYYY-MM-DD">Day Month Year</time>
+    <h4>Your new update title</h4>
+    <p>Describe what you finished and what you learned.</p>
+    <a class="button" href="#first-model">See the model section ↑</a>
+</li>
+
+For a dated update, enter the same real date in both parts of the time element. Omit the time element for an undated update. Omit the anchor when there is no link.
